@@ -1,8 +1,28 @@
-# Bengaluru Metro Intelligence Map
+<h1 align="center">🚇 Bengaluru Metro Intelligence Map</h1>
+
+<p align="center"><b>Shows where Bengaluru's metro riders go, and which parts of the city the metro misses.</b></p>
+
+<p align="center"><img src="assets/readme/hero.png" alt="The map in its station traffic view at 8 AM, with a ranked list of the busiest stations" width="900"></p>
+
+<p align="center"><b><a href="https://03shraddha.github.io/blr-metro/">Open the live map</a></b></p>
+
+<p align="center"><a href="https://github.com/03shraddha/blr-metro"><img alt="GitHub stars" src="https://img.shields.io/github/stars/03shraddha/blr-metro?logo=github&label=stars"></a> <a href="https://03shraddha.github.io/blr-metro/"><img alt="Live page status" src="https://img.shields.io/website?url=https%3A%2F%2F03shraddha.github.io%2Fblr-metro%2F&label=live&logo=githubpages"></a></p>
+
+## Features
 
 Interactive web map of Namma Metro with real station ridership, passenger corridor flows, and coverage gap analysis.
 
----
+<p align="center">🚉<br><b>Station traffic</b><br>how many people use each station, hour by hour</p>
+
+<p align="center">🏢<br><b>Job vs home</b><br>is this station where people arrive or leave from?</p>
+
+<p align="center">🧭<br><b>Busiest routes</b><br>which station pairs have the most trips between them</p>
+
+<p align="center">📅<br><b>Weekday vs weekend</b><br>does ridership change when the work week ends?</p>
+
+<p align="center">🗺️<br><b>Coverage gaps</b><br>how much of the city is actually within walking distance?</p>
+
+<p align="center">🔍<br><b>Caveats stated</b><br>every data source lists where it is weak, so you know what to trust</p>
 
 ## Data Sources
 
@@ -57,8 +77,6 @@ Interactive web map of Namma Metro with real station ridership, passenger corrid
 - Where it breaks down: it cannot capture the actual shape of that density - a neighborhood that is dense only along one corridor, or one that has a sharp edge (a lake, a highway), will look smoother and more uniform than it really is
 - Replacing this with real WorldPop 100m satellite data (free, openly licensed) would sharpen the analysis - though WorldPop also underestimates population in dense informal settlements in Indian cities
 
----
-
 ## What Would Make This More Accurate
 
 Three specific data sources that exist and are publicly accessible, in order of impact:
@@ -77,21 +95,36 @@ Three specific data sources that exist and are publicly accessible, in order of 
   - Each zone tells you: how many people travel, and how many of them are already using buses or metro vs. driving
   - Comparing these zones against metro station catchment areas would show where lots of people travel but few use public transport - areas where demand exists but the network is not reaching them
 
----
+## Fit
 
-## Running Locally
+Use it when:
 
-```bash
-npm install
-npm run dev
-```
+- You want to see which Namma Metro stations are busy at each hour.
+- You want to see which station pairs carry the most passengers.
+- You want to see which dense parts of Bengaluru sit far from a station.
 
-Open http://localhost:5173/blr-metro/
+Look elsewhere when:
 
-To regenerate data from raw BMRCL spreadsheets:
+- You need ridership after September 2025: the data covers August and September 2025, and station pairs cover August 1-18 only.
+- You need ridership from before 2025: no public station-level data exists.
 
-```bash
-pip install -r scripts/requirements.txt
-python scripts/process_bmrcl_data.py
-python scripts/fetch_metro_lines.py
-```
+It needs no install: open the live page in a browser. The Data Sources section above lists where each number comes from and where it is weak.
+
+## How it compares
+
+| | [03shraddha/blr-metro](https://github.com/03shraddha/blr-metro) | [Vonter/bmrcl-ridership-hourly](https://github.com/Vonter/bmrcl-ridership-hourly) | [Manubhargav/NammaMetroMap](https://github.com/Manubhargav/NammaMetroMap) | [RCB13/namma-metro-analysis](https://github.com/RCB13/namma-metro-analysis) |
+|---|---|---|---|---|
+| Interactive map | ✅ | ❌ | ✅ | ❌ |
+| Station ridership | ✅ | ✅ | ❌ | ❌ |
+| Station pairs | ✅ | ✅ | ❌ | ❌ |
+| Coverage gaps | ✅ | ❌ | ❌ | ❌ |
+| Output | Web map | Dataset | Web map | Notebooks |
+
+## Security and limits
+
+No credential. The page runs in your browser, loads map tiles from OpenFreeMap and calls no model.
+
+- ❌ sends telemetry
+- ❌ sends your data anywhere
+- ❌ asks for an account or a key
+- ❌ stores anything but your light or dark choice, which stays in your browser
