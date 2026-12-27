@@ -1,8 +1,8 @@
+<table align="right"><tr><td><img width="400" src="docs/demo.gif" alt="A Bengaluru metro map shows hourly ridership, busiest routes and coverage gaps"></td></tr></table>
+
 # Bengaluru Metro Intelligence Map
 
 Interactive web map of Namma Metro with real station ridership, passenger corridor flows, and coverage gap analysis.
-
-![A Bengaluru metro map shows hourly ridership, busiest routes and coverage gaps](docs/demo.gif)
 
 ---
 
